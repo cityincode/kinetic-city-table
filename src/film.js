@@ -24,7 +24,7 @@ const model = new CityModel(data); model.live = await readTraffic(data); model.p
 const device = await startSimulator('conference_room', false);
 device.stereoEnabled = false; device.fovy = shot.fov; device.primaryInputMode = 'hand'; device.hands.left.connected = false;
 const hand = device.hands.right; hand.poseId = 'point';
-const ar = new ARTable(renderer, scene, model); await ar.start();
+const ar = new ARTable(renderer, scene, model); ar.longSide = true; await ar.start();
 const add = (className, innerHTML) => document.body.appendChild(Object.assign(document.createElement('div'), { className, innerHTML }));
 const label = add('label', 'Simulated Quest room');
 const end = add('end', '<b>Kinetic City</b><br>Central to The Peak, Hong Kong, 1948 to today.<br>Designed for Quest, filmed in a simulator.<small>Data: Lands Department and Transport Department, HKSAR.<br>Roads: OpenStreetMap contributors.</small>');

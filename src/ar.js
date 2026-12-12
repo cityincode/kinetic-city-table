@@ -34,12 +34,15 @@ export class ARTable {
       if (!best || r.area < best.area - 1e-4) best = r;
     }
     if (!best) return null;
-    let { u, v, a0, a1, b0, b1 } = best; if (a1 - a0 < b1 - b0) [u, v, a0, a1, b0, b1] = [v, u.clone().negate(), b0, b1, -a1, -a0];
-    const long = a1 - a0, deep = b1 - b0, { w, d, zMid } = this.model.size;
-    const front = v.clone(); if (eye.dot(v) < (b0 + b1) / 2) { front.negate(); [b0, b1] = [-b1, -b0]; }
-    const right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), front);
-    if (right.dot(u) < 0) [a0, a1] = [-a1, -a0];
-    const scale = Math.min(1 / 3000, (long - 0.06) / w, (deep - 0.06) / d);
+    // four ways to face; take the side the person is standing at, unless the model would have to shrink much to fit it
+    const { w, d, zMid } = this.model.size, { u, v } = best, sides = [];
+    for (const [front, a0, a1, b0, b1] of [[v, best.a0, best.a1, best.b0, best.b1], [u, best.b0, best.b1, best.a0, best.a1]]) for (const sign of [1, -1]) {
+      const f = front.clone().multiplyScalar(sign), right = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), f), c = pts.map(p => p.dot(right)), e = pts.map(p => p.dot(f));
+      const long = a1 - a0, deep = b1 - b0;
+      sides.push({ front: f, right, long, deep, a0: Math.min(...c), a1: Math.max(...c), b1: Math.max(...e), scale: Math.min(1 / 3000, (long - 0.06) / w, (deep - 0.06) / d), out: eye.dot(f) - Math.max(...e) });
+    }
+    const top = Math.max(...sides.map(q => q.scale)), ok = sides.filter(q => q.scale > top * 0.8 && (!this.longSide || q.long >= q.deep));
+    const { front, right, long, deep, a0, a1, b1, scale } = ok.reduce((p, q) => (q.out > p.out ? q : p));
     const slack = Math.max(0, (long - w * scale) / 2 - 0.03), mid = (a0 + a1) / 2, along = THREE.MathUtils.clamp(eye.dot(right) - mid, -slack, slack);
     const back = b1 - 0.03 - d * scale / 2 - zMid * scale;       // front edge 3 cm in from the table's edge
     const p = right.clone().multiplyScalar(mid + along).addScaledVector(front, back); p.y = Math.max(...pts.map(q => q.y)) + 0.002;
