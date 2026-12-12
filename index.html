@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kinetic City: table</title>
+<meta name="description" content="Central to The Peak, Hong Kong, as a model on your table. Slide through the years and the city builds itself.">
+<style>
+  @font-face { font-family: 'JetBrains Mono'; src: url('JetBrainsMono-VF.ttf'); font-weight: 100 800; font-display: swap; }
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #D9D6CE; color: #0E1A2B; font: 500 13px/1.5 'JetBrains Mono', ui-monospace, monospace; }
+  canvas { display: block; touch-action: none; }
+  header { position: fixed; left: 28px; top: 24px; right: 28px; pointer-events: none; }
+  h1 { margin: 0; font-size: 13px; font-weight: 700; } p { margin: 0; color: #3E4A5B; }
+  nav { position: fixed; left: 28px; right: 28px; bottom: 24px; display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; }
+  button { font: inherit; color: #EDEAE2; background: #0E1A2B; border: 1px solid #0E1A2B; padding: 9px 16px; cursor: pointer; }
+  #play { color: #0E1A2B; background: transparent; } button:hover { opacity: .85; } button:disabled { opacity: .5; }
+  button:focus-visible { outline: 2px solid #E2367A; outline-offset: 3px; }
+  .credit { font-size: 11px; margin-left: auto; max-width: 560px; }
+  .in-ar header, .in-ar nav { display: none; }
+</style>
+</head>
+<body>
+<header><h1>Kinetic City: Central to The Peak</h1><p>Drag the pink slider to move through the years. Click a building for its name.</p></header>
+<nav><button id="ar" hidden></button><button id="play">Play 1948 to today</button><p id="note" role="status"></p>
+<p class="credit">Data: Lands Department and Transport Department, HKSAR, via DATA.GOV.HK. Roads: OpenStreetMap contributors.</p></nav>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

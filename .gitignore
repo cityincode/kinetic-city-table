@@ -1,0 +1,5 @@
+node_modules/
+dist/
+stills/*.png
+film/*.png
+film/kinetic-city-table-film.mp4
